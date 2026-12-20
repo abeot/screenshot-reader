@@ -1,0 +1,128 @@
+/* Based on the site stylesheet: Pico with our blue, 800px content width.
+   The :not(#_) bumps specificity above Pico's light/dark theme selectors. */
+:root:not(#_) {
+    --pico-primary: #2563eb;
+    --pico-primary-hover: #1d4ed8;
+    --pico-primary-background: #2563eb;
+    --pico-primary-border: #2563eb;
+    --pico-primary-hover-background: #1d4ed8;
+    --pico-primary-hover-border: #1d4ed8;
+    --pico-primary-underline: rgba(37, 99, 235, 0.5);
+    --pico-primary-focus: rgba(37, 99, 235, 0.35);
+    --pico-text-selection-color: rgba(37, 99, 235, 0.25);
+    --pico-form-element-focus-color: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not(#_) {
+        --pico-primary: #60a5fa;
+        --pico-primary-hover: #93c5fd;
+        --pico-primary-underline: rgba(96, 165, 250, 0.5);
+        --pico-form-element-focus-color: #3b82f6;
+    }
+}
+
+header, main, footer {
+    max-width: 800px;
+}
+
+a.nav-home {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+/* Drop zone: same card look as the site's fancy links */
+label.drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 3rem 1rem;
+    margin-bottom: 1.5rem;
+    border: 2px dashed color-mix(in srgb, var(--pico-muted-color) 40%, transparent);
+    border-radius: var(--pico-border-radius);
+    color: var(--pico-muted-color);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s, padding 0.2s;
+}
+
+/* Once there is a result, the drop zone shrinks out of the way */
+label.drop.compact {
+    padding: 1.25rem 1rem;
+}
+
+label.drop strong {
+    color: var(--pico-color);
+    font-size: 1.15rem;
+}
+
+label.drop:hover,
+label.drop.dragging {
+    border-color: var(--pico-primary);
+    color: var(--pico-primary);
+}
+
+label.drop.dragging {
+    background-color: color-mix(in srgb, var(--pico-primary) 8%, transparent);
+}
+
+.status {
+    margin-bottom: 1.5rem;
+}
+
+.status progress {
+    margin-top: 0.25rem;
+}
+
+/* Result toolbar: format toggle on the left, copy on the right */
+.result-bar {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.result-bar > *:not(#_) {
+    width: auto;
+    margin: 0;
+}
+
+.result-bar button {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+}
+
+.formats button:not(.active) {
+    --pico-background-color: transparent;
+    --pico-color: var(--pico-primary);
+}
+
+button.copy {
+    min-width: 6.5rem;
+}
+
+#output {
+    font-family: var(--pico-font-family-sans-serif);
+    line-height: 1.6;
+    resize: vertical;
+    min-height: 6rem;
+    max-height: 60vh;
+}
+
+details img {
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+}
+
+@media (max-width: 480px) {
+    .result-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .result-bar > *:not(#_) {
+        width: 100%;
+    }
+}

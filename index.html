@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screenshot Reader</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='5' width='26' height='22' rx='4' fill='%232563eb'/><path d='M9 12h14M9 16h14M9 20h9' stroke='white' stroke-width='2.2' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul><li><a href="./" class="nav-home">Screenshot Reader</a></li></ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <label id="drop" class="drop" for="file">
+      <input id="file" type="file" accept="image/*" hidden>
+      <strong>Drop a screenshot here</strong>
+      <span>or paste with <kbd>⌘V</kbd>, or click to choose a file</span>
+    </label>
+
+    <div id="status" class="status" hidden>
+      <small id="status-text">Reading text…</small>
+      <progress id="progress"></progress>
+    </div>
+
+    <section id="result" hidden>
+      <div class="result-bar">
+        <div role="group" class="formats" aria-label="Output format">
+          <button type="button" data-format="plain">Plain</button>
+          <button type="button" data-format="markdown">Markdown</button>
+          <button type="button" data-format="typst">Typst</button>
+        </div>
+        <button type="button" id="copy" class="copy">Copy</button>
+      </div>
+      <textarea id="output" rows="3" spellcheck="false" aria-label="Extracted text"></textarea>
+      <details>
+        <summary>Image</summary>
+        <img id="preview" alt="The screenshot that was read">
+      </details>
+    </section>
+  </main>
+
+  <footer class="container">
+    <small>Text is read in your browser with Tesseract. Images never leave your computer.</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js"></script>
+  <script src="clean.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
