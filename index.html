@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>screader</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='5' width='26' height='22' rx='4' fill='%232563eb'/><path d='M9 12h14M9 16h14M9 20h9' stroke='white' stroke-width='2.2' stroke-linecap='round'/></svg>">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css" integrity="sha384-L1dWfspMTHU/ApYnFiMz2QID/PlP1xCW9visvBdbEkOLkSSWsP6ZJWhPw6apiXxU" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,12 +22,34 @@
       <span>or paste with <kbd>⌘V</kbd>, or click to choose a file</span>
     </label>
 
+    <div class="ai-row">
+      <label class="ai-switch">
+        <input id="ai-on" type="checkbox" role="switch">
+        <span id="ai-label">Reading on this computer (no math)</span>
+      </label>
+      <button type="button" id="key-toggle" class="key-toggle" aria-expanded="false" aria-controls="key-box">Key ▸</button>
+    </div>
+
+    <form id="key-box" class="key-box" hidden>
+      <label for="key-input">OpenRouter key</label>
+      <div role="group">
+        <input id="key-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-…">
+        <button type="submit">Save</button>
+        <button type="button" id="key-remove" class="secondary">Remove</button>
+      </div>
+      <small>
+        Make one at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>.
+        Use a separate key with a spending limit (say $1). It's saved in this browser only and sent only to OpenRouter.
+      </small>
+    </form>
+
     <div id="status" class="status" hidden>
       <small id="status-text">Reading text…</small>
       <progress id="progress"></progress>
     </div>
 
     <section id="result" hidden>
+      <p id="note" class="note" hidden></p>
       <div class="result-bar">
         <div role="group" class="formats" aria-label="Output format">
           <button type="button" data-format="plain">Plain</button>
@@ -45,11 +67,14 @@
   </main>
 
   <footer class="container">
-    <small>Text is read in your browser with Tesseract. Images never leave your computer.</small>
+    <small>With AI reading on, the screenshot is sent to OpenRouter (no-retention providers only). With it off, text is read in your browser with Tesseract and images never leave your computer.</small>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@7/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js" integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM" crossorigin="anonymous"></script>
+  <script src="vendor/tex2typst.min.js"></script>
   <script src="clean.js"></script>
+  <script src="aiformat.js"></script>
+  <script src="ai.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

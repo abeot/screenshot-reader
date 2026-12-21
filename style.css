@@ -67,6 +67,60 @@ label.drop.dragging {
     background-color: color-mix(in srgb, var(--pico-primary) 8%, transparent);
 }
 
+/* AI reading switch, just under the drop zone */
+.ai-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin: -0.5rem 0 1.5rem;
+}
+
+.ai-row label.ai-switch {
+    margin: 0;
+    color: var(--pico-muted-color);
+    font-size: 0.95rem;
+}
+
+.ai-row input:checked + span {
+    color: var(--pico-color);
+}
+
+button.key-toggle:not(#_) {
+    width: auto;
+    margin: 0;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+    --pico-background-color: transparent;
+    --pico-border-color: transparent;
+    --pico-color: var(--pico-primary);
+}
+
+/* Key box: same card look as the drop zone, solid border */
+form.key-box {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1rem 0.75rem;
+    border: 1px solid var(--pico-muted-border-color);
+    border-radius: var(--pico-border-radius);
+}
+
+form.key-box [role="group"] {
+    margin-bottom: 0.5rem;
+}
+
+form.key-box small {
+    color: var(--pico-muted-color);
+}
+
+/* Why the result came from Tesseract instead of the AI */
+p.note {
+    margin-bottom: 0.75rem;
+    padding: 0.4rem 0.75rem;
+    border-left: 3px solid var(--pico-primary);
+    color: var(--pico-muted-color);
+    font-size: 0.9rem;
+}
+
 .status {
     margin-bottom: 1.5rem;
 }

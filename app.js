@@ -12,9 +12,17 @@
   const preview = $('preview');
   const copyBtn = $('copy');
   const formatButtons = document.querySelectorAll('[data-format]');
+  const note = $('note');
+  const aiOn = $('ai-on');
+  const aiLabel = $('ai-label');
+  const keyToggle = $('key-toggle');
+  const keyBox = $('key-box');
+  const keyInput = $('key-input');
+  const keyRemove = $('key-remove');
 
   let format = localStorage.getItem('format') || 'markdown';
   let rawText = '';
+  let source = 'ocr'; // 'ai' (Markdown with LaTeX math) or 'ocr' (Tesseract text)
   let workerPromise = null;
   let busy = false;
 
@@ -50,9 +58,36 @@
     drop.setAttribute('aria-busy', 'true');
 
     try {
-      const worker = await getWorker();
-      const { data } = await worker.recognize(file);
-      rawText = data.text;
+      let noteText = '';
+      let text = null;
+      if (aiOn.checked) {
+        const key = getKey();
+        if (!key) {
+          noteText = 'AI reading is on, but no key is saved. Read on this computer instead.';
+        } else {
+          statusText.textContent = 'Reading with AI…';
+          try {
+            text = await AI.read(file, key);
+          } catch (err) {
+            console.error(err);
+            const reason = err instanceof AI.AiError ? err.message : 'unexpected error';
+            noteText = `AI reading failed (${reason}). Read on this computer instead.`;
+          }
+        }
+      }
+
+      if (text !== null) {
+        source = 'ai';
+      } else {
+        const worker = await getWorker();
+        const { data } = await worker.recognize(file);
+        text = data.text;
+        source = 'ocr';
+      }
+
+      rawText = text;
+      note.textContent = noteText;
+      note.hidden = !noteText;
       result.hidden = false;
       status.hidden = true;
       drop.classList.add('compact');
@@ -70,7 +105,9 @@
   }
 
   function render() {
-    output.value = Clean.formatText(rawText, format);
+    output.value = source === 'ai'
+      ? AiFormat.formatAi(rawText, format, window.tex2typst)
+      : Clean.formatText(rawText, format);
     fitOutput();
   }
 
@@ -138,5 +175,52 @@
   formatButtons.forEach((b) => b.addEventListener('click', () => setFormat(b.dataset.format)));
   copyBtn.addEventListener('click', copy);
 
+  // AI reading switch and the OpenRouter key (kept in this browser only).
+  function getKey() {
+    return localStorage.getItem('openrouterKey') || '';
+  }
+
+  function updateAi() {
+    const key = getKey();
+    aiLabel.textContent = !aiOn.checked
+      ? 'Reading on this computer (no math)'
+      : key ? `AI reading: ${AI.MODEL.split('/').pop()}, private` : 'AI reading: needs a key';
+    keyInput.placeholder = key ? `Saved: ${key.slice(0, 9)}…${key.slice(-4)}` : 'sk-or-v1-…';
+    keyRemove.disabled = !key;
+  }
+
+  function showKeyBox(open) {
+    keyBox.hidden = !open;
+    keyToggle.setAttribute('aria-expanded', open);
+    keyToggle.textContent = open ? 'Key ▾' : 'Key ▸';
+    if (open) keyInput.focus();
+  }
+
+  aiOn.addEventListener('change', () => {
+    localStorage.setItem('aiOn', aiOn.checked);
+    if (aiOn.checked && !getKey()) showKeyBox(true);
+    updateAi();
+  });
+
+  keyToggle.addEventListener('click', () => showKeyBox(keyBox.hidden));
+
+  keyBox.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const key = keyInput.value.trim();
+    if (!key) return;
+    localStorage.setItem('openrouterKey', key);
+    keyInput.value = '';
+    showKeyBox(false);
+    updateAi();
+  });
+
+  keyRemove.addEventListener('click', () => {
+    localStorage.removeItem('openrouterKey');
+    keyInput.value = '';
+    updateAi();
+  });
+
+  aiOn.checked = localStorage.getItem('aiOn') === 'true';
+  updateAi();
   setFormat(format);
 })();
