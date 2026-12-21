@@ -1,7 +1,7 @@
-# Screenshot Reader
+# screader
 
-Drop, paste (⌘V) or pick a screenshot and get its text back, ready to copy into
-a Markdown or Typst file. OCR runs in the browser with
+A screenshot reader. Drop, paste (⌘V) or pick a screenshot and get its text
+back, ready to copy into a Markdown or Typst file. OCR runs in the browser with
 [Tesseract.js](https://github.com/naptha/tesseract.js): free, no API key, and
 images never leave your computer.
 

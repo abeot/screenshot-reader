@@ -1,5 +1,5 @@
 {
-  "name": "screenshot-reader",
+  "name": "screader",
   "private": true,
   "scripts": {
     "test": "node --test",
